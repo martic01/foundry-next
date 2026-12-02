@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { LayoutDashboard, Users2, Wallet, GraduationCap, NotebookText, FolderOpen, Lock, Megaphone, Presentation, Award, CalendarDays, ScrollText, ClipboardCheck } from 'lucide-react';
+import { LayoutDashboard, Users2, Wallet, GraduationCap, NotebookText, FolderOpen, Lock, Megaphone, Presentation, Award, CalendarDays, ScrollText, ClipboardCheck, Gauge } from 'lucide-react';
 import { getUser, getProfile } from '../../lib/supabase/session';
 import { signOutAction } from '../actions';
 import PortalShell from '../../components/portal/PortalShell';
@@ -60,7 +60,8 @@ export default async function AdminLayout({ children }) {
     { href: '/admin/legal', label: 'Terms & policy', icon: <ScrollText className="h-4 w-4" /> },
     { href: '/admin/notes', label: 'Notes', icon: <NotebookText className="h-4 w-4" /> },
     { href: '/admin/certificates', label: 'Certificates', icon: <Award className="h-4 w-4" /> },
-    { href: '/admin/payments', label: 'Payments', icon: <Wallet className="h-4 w-4" /> }
+    { href: '/admin/payments', label: 'Payments', icon: <Wallet className="h-4 w-4" /> },
+    { href: '/admin/capacity', label: 'Capacity', icon: <Gauge className="h-4 w-4" /> }
   ];
 
   return (

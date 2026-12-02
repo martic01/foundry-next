@@ -65,11 +65,11 @@ e.g. Vercel's dashboard — not into a file you upload).
 Two categories:
 
 - **`NEXT_PUBLIC_*`** — safe to expose to the browser (Supabase anon key,
-  Paystack public key, EmailJS public key). Next.js only ships
+  Paystack public key). Next.js only ships
   `NEXT_PUBLIC_`-prefixed vars to the client; everything else stays
   server-only automatically, stripped out at build time.
 - **Everything else** (`SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY`,
-  `EMAILJS_PRIVATE_KEY`) — real secrets, used only inside
+  `BREVO_API_KEY`) — real secrets, used only inside
   `app/api/payments/verify/route.js` and Server Actions. This — a
   server-only environment variable, gitignored locally and set directly
   in your hosting platform for production — **is** the standard, correct
@@ -331,11 +331,10 @@ refuses the query.
   rather than the service-role client, so Postgres itself is what rejects
   a non-admin trying to call one of these, not just "the UI wouldn't
   normally show this button."
-- **There is no password anywhere.** Google handles the credential
-  entirely; this app never sees, stores, or emails one.
-- **EmailJS is used for exactly one thing**: notifying you
-  (aboyadematthew@gmail.com) when someone completes a paid registration.
-  It plays no role in verifying anyone's identity.
+- **There is no password anywhere.** People sign in with Google or with a one-time code emailed to them
+  (Supabase makes and checks the code, Brevo delivers it); this app never sees, stores, or emails a password.
+- **Brevo sends the sign-in codes (through Supabase) and the notice to you** (ADMIN_NOTIFY_EMAIL) when someone
+  completes a paid registration. See SETUP-BREVO.md.
 - **The Paystack public key and Supabase anon key are meant to be
   public** — `.env.local` keeps them out of source control, but they're
   still visible in the shipped JS bundle, which is normal for this kind
@@ -347,7 +346,6 @@ refuses the query.
 - Supabase (Postgres, Auth with Google OAuth, Row Level Security, Realtime)
 - `@paystack/inline-js` for payment, verified server-side against
   Paystack's API
-- `@emailjs/browser` (client, unused for now) / EmailJS REST API (server)
   for the admin notification email only
 
 ## Project structure
@@ -376,7 +374,7 @@ refuses the query.
 │   ├── course-status.js              # Registration open/closed + tags + reopen date
 │   ├── supabase/session.js           # Per-request cached getUser()/getProfile()
 │   ├── supabase/                     # client / server / admin Supabase clients
-│   ├── paystack.js, emailjs-server.js
+│   ├── paystack.js, brevo.js
 ├── supabase/schema.sql               # Full schema + RLS policies
 ├── middleware.js                     # Session refresh + route protection
 └── public/images/cohort/             # Campaign images

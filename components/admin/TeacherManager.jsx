@@ -131,7 +131,7 @@ function AddTeacherForm({ groups }) {
       }
       setStatus({
         text: res.created
-          ? 'Teacher registered. They sign in with Google using this exact email.'
+          ? 'Teacher registered. They sign in with Google, or with an emailed code, using this exact email.'
           : res.droppedEnrolments
             ? 'Switched to teacher. They now only see the teacher dashboard.'
             : 'Teacher updated.',

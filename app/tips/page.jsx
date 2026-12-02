@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { GraduationCap } from 'lucide-react';
-import { SECTIONS, INTRO, TIPS, CSS_DEMOS, JS_DEMOS, THREE_DEMOS } from '../../lib/tips/content';
+import { SECTIONS, INTRO, TIPS, CSS_DEMOS, HOVER_DEMOS, JS_DEMOS, THREE_DEMOS } from '../../lib/tips/content';
 import { pageMeta } from '../../lib/seo';
 import DemoGrid from '../../components/tips/DemoGrid';
 import TipArt from '../../components/tips/TipArt';
@@ -15,13 +15,13 @@ export const metadata = pageMeta({
   keywords: 'css animation examples, javascript canvas animation, three.js tutorial, html tips, web design tips, learn coding Nigeria, The Foundry'
 });
 
-const TOPIC = { design: 'web design', css: 'CSS', js: 'JavaScript', '3d': '3D on the web', html: 'HTML', ai: 'building with AI' };
+const TOPIC = { design: 'web design', css: 'CSS', hover: 'CSS hover effects', js: 'JavaScript', '3d': '3D on the web', html: 'HTML', ai: 'building with AI' };
 
 function Heading({ id }) {
   const s = SECTIONS.find((x) => x.id === id);
   return (
     <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-      <TipArt kind={s.art} className="h-24 w-28 flex-shrink-0 rounded-2xl" />
+      <TipArt kind={s.art} className="tip-art h-24 w-28 flex-shrink-0 rounded-2xl" />
       <div>
         <h2 id={`${id}-title`} className="font-display text-2xl font-extrabold text-ink sm:text-3xl">{INTRO[id].title}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-inkdim sm:text-base">{INTRO[id].text}</p>
@@ -42,11 +42,11 @@ export default function TipsPage() {
         <h1 className="max-w-3xl font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">Learn by watching it move, then copy the code.</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-inkdim">Short explanations, live animations and the code behind each one. Start anywhere. Everything here is the kind of thing you will build, step by step, in our courses.</p>
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/register" className="cta-btn"><GraduationCap className="h-4 w-4" /> Register for a course</Link>
+          <Link href="/register" className="cta-btn tip-cta-btn"><GraduationCap className="h-4 w-4" /> Register for a course</Link>
           <Link href="/" className="cta-btn-outline">Back to home</Link>
         </div>
         <nav aria-label="Sections on this page" className="mt-8 flex flex-wrap gap-2">
-          {SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink hover:border-brand hover:text-brand">{s.label}</a>)}
+          {SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`} className="tip-chip rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink hover:border-brand hover:text-brand">{s.label}</a>)}
         </nav>
       </section>
 
@@ -60,6 +60,12 @@ export default function TipsPage() {
         <Heading id="css" />
         <DemoGrid kind="css" demos={CSS_DEMOS} />
         <TipCta topic={TOPIC.css} />
+      </section>
+
+      <section id="hover" aria-labelledby="hover-title" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-10">
+        <Heading id="hover" />
+        <DemoGrid kind="css" demos={HOVER_DEMOS} />
+        <TipCta topic={TOPIC.hover} />
       </section>
 
       <section id="js" aria-labelledby="js-title" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-10">

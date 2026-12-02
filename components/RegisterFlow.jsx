@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Lock, PartyPopper, CheckCircle2, Loader2, ArrowRight, ShieldCheck, Laptop } from 'lucide-react';
 import AutoPanImage from './AutoPanImage';
+import EmailCodeForm from './auth/EmailCodeForm';
 import GoogleIcon from './icons/GoogleIcon';
 import { createClient } from '../lib/supabase/client';
 import { COURSES, getCourse, MIN_AGE, isAgeEligible, calculateAge, formatNaira } from '../lib/courses';
@@ -167,7 +168,7 @@ function DetailsStep({ course, startsText, onDone, onPriceChange }) {
     if (!canPay) {
       // Never fail silently: say exactly what is missing and scroll to it.
       const list = [];
-      if (!user) list.push('Sign in with Google (step 1).');
+      if (!user) list.push('Sign in with Google or verify your email with a code (step 1).');
       if (!nameCheck.ok) { setNameTouched(true); list.push(nameCheck.error || 'Enter your full name: first and last name.'); }
       if (!dobEntered) list.push('Choose your date of birth.');
       else if (ageIneligible) list.push(`You must be at least ${MIN_AGE} to register for this course.`);
@@ -323,6 +324,9 @@ function DetailsStep({ course, startsText, onDone, onPriceChange }) {
                 </>
               )}
             </button>
+          )}
+          {!checkingSession && !user && (
+            <div className="mt-4 border-t border-line pt-4"><EmailCodeForm compact onDone={() => window.location.reload()} /></div>
           )}
           {authStatus.text && (
             <p className={`mt-2 text-xs ${authStatus.kind === 'error' ? 'text-red-600' : 'text-inkdim'}`}>{authStatus.text}</p>

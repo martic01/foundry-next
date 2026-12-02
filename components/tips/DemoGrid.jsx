@@ -12,7 +12,7 @@ export default function DemoGrid({ kind, demos }) {
       {demos.map((d) => (
         <DemoCard key={d.id} title={d.title} text={d.text} lang={kind === 'css' ? 'html + css' : kind === 'js' ? 'javascript' : 'three.js'}
           code={kind === 'css' ? `<!-- HTML -->\n${d.html}\n\n/* CSS */\n${d.css}` : d.code}>
-          {(active) => kind === 'css' ? <CssDemo html={d.html} css={d.css} active={active} />
+          {(active) => kind === 'css' ? <CssDemo html={d.html} css={d.css} active={active} hint={d.hint} />
             : kind === 'js' ? <CanvasDemo id={d.id} active={active} />
             : <ThreeDemo id={d.id} active={active} />}
         </DemoCard>

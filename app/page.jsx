@@ -149,12 +149,12 @@ export default async function FoundryHome() {
                 <Users className="h-4 w-4 flex-shrink-0 text-brand" /> Limited spots per cohort (50 per batch)
               </li>
               <li className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 flex-shrink-0 text-brand" /> Secure sign-in with Google, payment handled by Paystack
+                <ShieldCheck className="h-4 w-4 flex-shrink-0 text-brand" /> Secure sign-in (Google or emailed code), payment handled by Paystack
               </li>
             </ul>
             <p className="text-sm text-inkdim">
               <strong className="text-ink">How to register:</strong> pick a
-              course below, sign in with Google, confirm your date of birth,
+              course below, sign in with Google or an emailed code, confirm your date of birth,
               then pay securely — your seat and cohort account are set up
               automatically the moment payment is confirmed.
             </p>

@@ -272,3 +272,28 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
   .tip-reveal { transition: none; }
   .tip-reveal[data-hidden='true'] { opacity: 1; transform: none; }
 }
+
+/* ---- Tips: hover animations (desktop pointers only; transform/opacity/colour, so they stay smooth) ---- */
+@media (hover: hover) {
+  .tip-lift:hover h3 { color: rgb(var(--color-brand)); }
+  .tip-lift h3 { transition: color 0.25s ease; }
+  .tip-lift:hover .tip-code { box-shadow: inset 0 0 0 1px rgba(242, 201, 76, 0.35); }
+  .tip-code { transition: box-shadow 0.25s ease; }
+  .tip-lift:hover .tip-stage { filter: brightness(1.12); }
+  .tip-stage { transition: filter 0.3s ease; }
+  .tip-art { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .tip-art:hover { transform: rotate(-6deg) scale(1.08); }
+  .tip-chip { transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+  .tip-chip:hover { transform: translateY(-2px) scale(1.04); background-color: rgb(242 201 76 / 0.15); }
+  .tip-chip:active { transform: scale(0.97); }
+  .tips-home-card:hover .tips-tile { animation-duration: 1.6s; }
+  .tips-tile { transition: background-color 0.3s ease, color 0.3s ease; }
+  .tips-tile:hover { color: #fff; }
+}
+.tip-cta-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tip-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(242, 201, 76, 0.3); }
+.tip-cta-btn:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .tip-art, .tip-chip, .tip-cta-btn, .tip-lift h3, .tip-stage { transition: none; }
+  .tip-art:hover, .tip-chip:hover, .tip-cta-btn:hover, .tip-lift:hover .tip-stage { transform: none; filter: none; }
+}

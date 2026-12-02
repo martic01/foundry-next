@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { createClient } from '../lib/supabase/client';
 import GoogleIcon from './icons/GoogleIcon';
+import EmailCodeForm from './auth/EmailCodeForm';
 
-// Google is the only sign-in method anywhere in this app -- it handles
-// both the credential and proving the email is real, so there's no
-// password anywhere here for this app to store, hash, or leak.
+// Two ways in, and no password in either: Google, or a one-time code emailed to the person
+// (components/auth/EmailCodeForm.jsx). Both prove the person controls the email address.
 export default function GoogleSignInPage({ title, subtitle, redirectTo, notice = '' }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -52,6 +52,8 @@ export default function GoogleSignInPage({ title, subtitle, redirectTo, notice =
           )}
         </button>
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+        <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-inkdim"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
+        <EmailCodeForm onDone={() => window.location.replace(redirectTo)} />
       </div>
     </main>
   );

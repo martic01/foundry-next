@@ -10,3 +10,9 @@ Run `supabase/9-single-session.sql`. Until it is run, nothing changes (several d
 
 ## Notes reorder (file 10): run ONCE
 Run `supabase/10-notes-reorder.sql` once, at the same time you deploy this version. It renumbers the Stage 1 note days you have already unlocked (Git & GitHub is now Day 10).
+
+## Capacity tab (file 19)
+Run `supabase/19-capacity.sql` (usage history table, the `capacity` setting and the size-measuring function). Until it is run the Capacity page shows a reminder instead of numbers.
+
+## Email sign-in codes and Brevo (no SQL)
+No database file. Follow `SETUP-BREVO.md`: connect Brevo SMTP in Supabase, put the code in the two email templates, and set the `BREVO_*` environment variables. Until Supabase is connected to Brevo, "Send me a code" will say it could not send.

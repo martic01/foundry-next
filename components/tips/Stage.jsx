@@ -73,7 +73,7 @@ export function CodeBox({ code, lang }) {
     try { await navigator.clipboard.writeText(code); setDone(true); setTimeout(() => setDone(false), 1500); } catch { /* clipboard blocked */ }
   }
   return (
-    <div className="relative h-full min-w-0 max-w-full overflow-hidden bg-[#0d0e12]">
+    <div className="tip-code relative h-full min-w-0 max-w-full overflow-hidden bg-[#0d0e12]">
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-1.5 text-[11px] uppercase tracking-wide text-white/60">
         <span>{lang}</span>
         <button type="button" onClick={copy} className="inline-flex items-center gap-1 rounded px-2 py-0.5 hover:bg-white/10" aria-label="Copy code">
