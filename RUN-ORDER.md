@@ -16,3 +16,5 @@ Run `supabase/19-capacity.sql` (usage history table, the `capacity` setting and 
 
 ## Email sign-in codes and Brevo (no SQL)
 No database file. Follow `SETUP-BREVO.md`: connect Brevo SMTP in Supabase, put the code in the two email templates, and set the `BREVO_*` environment variables. Until Supabase is connected to Brevo, "Send me a code" will say it could not send.
+
+Run `supabase/20-sections.sql` (the Homepage sections switch: show or hide the Workspace, Event center and HR sections). Until it is run all three stay hidden and the switches show a reminder when you try to turn one on.

@@ -439,3 +439,7 @@ Both sections are scroll-driven 3D scenes drawn on a plain 2D `<canvas>` (no Web
 4. Both steps run `lib/finalize-payment.js`, which checks the money against the saved payment, not today's price. Anything that does not match is marked `needs_review` in `payment_intents` (see `supabase/5-payment-intents.sql` for the query).
 
 Setup: run `supabase/5-payment-intents.sql`; set `PAYSTACK_SECRET_KEY` (`sk_test_` first, `sk_live_` to go live); in the Paystack dashboard (Settings > API Keys & Webhooks) set the webhook URL to `https://YOUR-DOMAIN/api/payments/webhook`.
+
+## Homepage sections switch and the HR showcase
+- **Admin, Registration, Homepage sections** has a switch each for the **HR showcase**, **Workspace** and **Event center**. All three are **hidden until turned on** (also when the setting is missing or unreadable). Run `supabase/20-sections.sql` once so the switches can save. Hiding a section only removes it from the homepage (and from the search-engine data): its contact details are kept.
+- The **HR showcase** is a third scroll-driven 3D walk (`lib/room3d/hr.js`, `components/HrTour.jsx`, `components/HrSection.jsx`): hiring board, interviews, a training room, policies, payroll and compliance, and an org chart. It has no enquiry buttons; only the HR email and WhatsApp (from the HR contact details) appear at the end. With reduced motion or no canvas, a plain card grid is shown instead.

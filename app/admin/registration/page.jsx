@@ -5,14 +5,17 @@ import RegistrationControl from '../../../components/admin/RegistrationControl';
 import ContactSettings from '../../../components/admin/ContactSettings';
 import Tabs from '../../../components/Tabs';
 import { getSiteContacts } from '../../../lib/site-contacts';
+import SectionToggles from '../../../components/admin/SectionToggles';
+import { getSiteSections } from '../../../lib/site-sections';
 
 export const metadata = { title: 'Registration — The Foundry' };
 
 export default async function RegistrationPage() {
   const supabase = await createClient();
-  const [settings, contacts, { data: batches }, { data: registrations }] = await Promise.all([
+  const [settings, contacts, sections, { data: batches }, { data: registrations }] = await Promise.all([
     getCourseSettings(supabase),
     getSiteContacts(supabase),
+    getSiteSections(supabase),
     supabase.from('batches').select('id, course, capacity'),
     supabase.from('registrations').select('course').eq('status', 'paid')
   ]);
@@ -49,6 +52,11 @@ export default async function RegistrationPage() {
                 ))}
               </div>
             )
+          },
+          {
+            key: 'sections',
+            label: 'Homepage sections',
+            content: <SectionToggles values={sections} />
           },
           {
             key: 'contacts',

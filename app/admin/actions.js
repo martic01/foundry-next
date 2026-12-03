@@ -15,6 +15,7 @@ import { parseExpiry } from '../../lib/expiry';
 import { randomInt } from 'node:crypto';
 import { parsePriceInput, effectivePrice } from '../../lib/pricing';
 import { SITE_CONTACT_KEYS, SITE_CONTACTS_TAG, isValidPhone, isValidEmail } from '../../lib/site-contacts';
+import { SECTION_KEYS, SITE_SECTIONS_TAG, getSiteSections } from '../../lib/site-sections';
 import { gUsers, gBatch } from '../../lib/exam/notify';
 import { deleteProofForUser } from '../../lib/exam/proof';
 import { certificateTitleFor, CODE_ALPHABET, CODE_LENGTH, validateCertificateName } from '../../lib/certificates';
@@ -1482,4 +1483,24 @@ export async function updateSiteContact(key, values) {
   revalidatePath('/');
   revalidatePath('/admin/registration');
   return { ok: true };
+}
+
+// ---------- Homepage sections: show or hide Workspace, Event center and HR (admin only) ----------
+export async function setSiteSection(key, show) {
+  const a = await requireAdmin();
+  if (!a.ok) return { error: a.error };
+  if (!SECTION_KEYS.includes(key) || typeof show !== 'boolean') return { error: 'Unknown section.' };
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const current = await getSiteSections(supabase); // start from what is saved so the other switches are untouched
+  const value = { ...current, [key]: show };
+  const { error } = await supabase.from('site_settings').upsert({ key: 'sections', value, updated_at: new Date().toISOString(), updated_by: user?.id });
+  if (error) {
+    if (/site_settings_key_check|violates check/i.test(error.message || '')) return { error: 'Run supabase/20-sections.sql in Supabase first, then try again.' };
+    return { error: dbError(error) };
+  }
+  revalidateTag(SITE_SECTIONS_TAG);
+  revalidatePath('/');
+  revalidatePath('/admin/registration');
+  return { ok: true, sections: value };
 }

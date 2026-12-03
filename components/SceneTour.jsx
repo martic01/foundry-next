@@ -19,7 +19,7 @@ export function canTour() {
 // A scroll-driven walk through a 3D scene drawn on a canvas.
 //   load()      -> Promise<{ build(), path, hands?, opens(p), handsAlpha(p) }>  (lazy: the models are big)
 //   intro       -> the heading shown while the visitor is still outside
-//   stages      -> [{ id, from, to, side, icon, title, text, href, extra }]
+//   stages      -> [{ id, from, to, side, icon, title, text, extra, noCta }]  (noCta: a showcase card with no enquiry button)
 //   address     -> shown on the signs inside the scene
 export default function SceneTour({ id, label, height = '520vh', load, intro, stages, address, links, theme = 'light', children }) {
   const [active, setActive] = useState(false);
@@ -137,11 +137,13 @@ function Tour({ id, label, height, load, intro, stages, address, links, theme })
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#caa03a]/25 text-[#e8c36a]"><s.icon className="h-5 w-5" strokeWidth={2} /></span>
                   <h3 className="font-display text-lg font-extrabold">{s.title}</h3>
                 </div>
-                <p className="mb-4 text-sm leading-relaxed text-white/85">{s.text}</p>
-                <a href={links.ask[s.id]} target="_blank" rel="noopener noreferrer" tabIndex={live ? 0 : -1} className="cta-btn w-full justify-center">
-                  <MessageCircle className="h-4 w-4" /> Make enquiry
-                </a>
-                {s.extra && <div className="mt-3 text-xs text-white/75">{s.extra}</div>}
+                <p className={`${s.noCta ? '' : 'mb-4 '}text-sm leading-relaxed text-white/85`}>{s.text}</p>
+                {!s.noCta && links?.ask?.[s.id] && (
+                  <a href={links.ask[s.id]} target="_blank" rel="noopener noreferrer" tabIndex={live ? 0 : -1} className="cta-btn w-full justify-center">
+                    <MessageCircle className="h-4 w-4" /> Make enquiry
+                  </a>
+                )}
+                {s.extra && <div className={`${s.noCta ? 'mt-3' : 'mt-3'} text-xs text-white/75`}>{s.extra}</div>}
               </div>
             </div>
           );

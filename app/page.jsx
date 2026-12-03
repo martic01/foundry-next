@@ -8,6 +8,8 @@ import { CategoryGrid, ProcessSteps, SplitCta, Faq } from '../components/Marketp
 import { COURSES } from '../lib/courses';
 import { getPublicCourseSettings } from '../lib/course-settings';
 import { getPublicSiteContacts } from '../lib/site-contacts';
+import { getPublicSiteSections } from '../lib/site-sections';
+import HrSection from '../components/HrSection';
 import { withPrice } from '../lib/pricing';
 import WorkspaceSection from '../components/WorkspaceSection';
 import EventSection from '../components/EventSection';
@@ -19,7 +21,7 @@ import { normalizePhone } from '../lib/site-contacts';
 export const metadata = pageMeta({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: '/', keywords: SITE_KEYWORDS });
 
 // Structured data (JSON-LD): lets Google understand the organisation and show the courses.
-function structuredData(settings, contacts) {
+function structuredData(settings, contacts, sections) {
   const org = {
     '@type': 'EducationalOrganization',
     '@id': `${SITE_URL}/#organization`,
@@ -52,10 +54,14 @@ function structuredData(settings, contacts) {
       org,
       { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, alternateName: BRAND_VARIANTS, description: SITE_DESCRIPTION, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } },
       { '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-      ...[['Workspace', 'Co-working desks, a meeting room and a private virtual office'], ['Event Center', 'An open-air celebration space for birthdays, Valentine dinners and mini events, for up to 30 guests']].map(([n, d], i) => ({
-        '@type': 'LocalBusiness', '@id': `${SITE_URL}/#${i ? 'events' : 'workspace'}`, name: `${SITE_NAME} ${n}`, description: d, url: `${SITE_URL}/#${i ? 'events' : 'workspace'}`, image: `${SITE_URL}/og-image.png`,
-        telephone: `+${normalizePhone(contacts[i ? 'event' : 'workspace'].whatsapp)}`, email: contacts[i ? 'event' : 'workspace'].email,
-        address: { '@type': 'PostalAddress', streetAddress: contacts[i ? 'event' : 'workspace'].address, addressCountry: 'NG' }, parentOrganization: { '@id': `${SITE_URL}/#organization` }
+      // a section the admin has hidden is not advertised to search engines either
+      ...[
+        { key: 'workspace', id: 'workspace', name: 'Workspace', desc: 'Co-working desks, a meeting room and a private virtual office' },
+        { key: 'event', id: 'events', name: 'Event Center', desc: 'An open-air celebration space for birthdays, Valentine dinners and mini events, for up to 30 guests' }
+      ].filter((x) => sections[x.key]).map((x) => ({
+        '@type': 'LocalBusiness', '@id': `${SITE_URL}/#${x.id}`, name: `${SITE_NAME} ${x.name}`, description: x.desc, url: `${SITE_URL}/#${x.id}`, image: `${SITE_URL}/og-image.png`,
+        telephone: `+${normalizePhone(contacts[x.key].whatsapp)}`, email: contacts[x.key].email,
+        address: { '@type': 'PostalAddress', streetAddress: contacts[x.key].address, addressCountry: 'NG' }, parentOrganization: { '@id': `${SITE_URL}/#organization` }
       })),
       { '@type': 'ItemList', name: 'Courses at The Foundry', itemListElement: courses.map((course, i) => ({ '@type': 'ListItem', position: i + 1, item: course })) }
     ]
@@ -67,13 +73,13 @@ export default async function FoundryHome() {
   // cache that the admin's save busts immediately (see
   // getPublicCourseSettings). A scheduled reopen date still takes effect
   // on time because getAvailability() compares it to "now" per request.
-  const [settings, contacts] = await Promise.all([getPublicCourseSettings(), getPublicSiteContacts()]);
+  const [settings, contacts, sections] = await Promise.all([getPublicCourseSettings(), getPublicSiteContacts(), getPublicSiteSections()]);
   const availability = Object.fromEntries(Object.keys(COURSES).map((k) => [k, getAvailability(settings[k])]));
   const anyOpen = Object.values(availability).some((a) => a.open);
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData(settings, contacts)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData(settings, contacts, sections)) }} />
       <section className="mx-auto max-w-6xl px-6 pt-16 pb-6">
         <div className="relative flex flex-col desktop:flex-row desktop:items-stretch desktop:gap-10">
           <div className="w-full desktop:flex-1">
@@ -185,8 +191,9 @@ export default async function FoundryHome() {
         </div>
       </section>
 
-      <WorkspaceSection contacts={contacts.workspace} />
-      <EventSection contacts={contacts.event} />
+      {sections.hr && <HrSection contacts={contacts.hr} />}
+      {sections.workspace && <WorkspaceSection contacts={contacts.workspace} />}
+      {sections.event && <EventSection contacts={contacts.event} />}
 
       <CategoryGrid />
       <ProcessSteps />
