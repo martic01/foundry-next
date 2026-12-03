@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Loader2, Mail, ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { sendEmailCode, verifyEmailCode } from '../../app/auth-actions';
+import { sendEmailCode, verifyEmailCode, saveMyName } from '../../app/auth-actions';
 
 // Two steps: type your email, then type the code we emailed. Used on the login page and in registration.
 export default function EmailCodeForm({ onDone, compact = false }) {
@@ -13,6 +13,7 @@ export default function EmailCodeForm({ onDone, compact = false }) {
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [wait, setWait] = useState(0);
+  const [name, setName] = useState('');
   const codeRef = useRef(null);
 
   useEffect(() => { if (wait <= 0) return undefined; const t = setTimeout(() => setWait((n) => n - 1), 1000); return () => clearTimeout(t); }, [wait]);
@@ -34,14 +35,33 @@ export default function EmailCodeForm({ onDone, compact = false }) {
     setBusy(true); setError('');
     const r = await verifyEmailCode(email, code);
     if (r?.error) { setBusy(false); return setError(r.error); }
+    if (r.needsName) { setBusy(false); setStep('name'); setInfo('Email verified.'); return; }
     setInfo('Verified. Signing you in…');
+    onDone?.();
+  }
+  async function saveName(e) {
+    e?.preventDefault();
+    if (busy) return;
+    setBusy(true); setError('');
+    const r = await saveMyName(name);
+    if (r?.error) { setBusy(false); return setError(r.error); }
+    setInfo('Saved. Signing you in…');
     onDone?.();
   }
 
   const input = 'field w-full text-center sm:text-left';
   return (
     <div className="text-left">
-      {step === 'email' ? (
+      {step === 'name' ? (
+        <form onSubmit={saveName} noValidate>
+          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-inkdim" htmlFor="otp-name">Your full name</label>
+          <p className="mb-2 text-xs text-inkdim">Enter your first and last name. This is the name we show on your profile and receipts.</p>
+          <input id="otp-name" type="text" autoComplete="name" placeholder="e.g. Ada Okafor" value={name} onChange={(e) => setName(e.target.value)} className={input} autoFocus />
+          <button type="submit" disabled={busy || name.trim().length < 5} className="cta-btn mt-2 w-full justify-center">
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />} Save and continue
+          </button>
+        </form>
+      ) : step === 'email' ? (
         <form onSubmit={send} noValidate>
           <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-inkdim" htmlFor="otp-email">Or use your email address</label>
           <input id="otp-email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
