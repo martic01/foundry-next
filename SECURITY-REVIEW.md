@@ -174,3 +174,23 @@ Scope: everything added for the exam (attempts, retake payments, lockdown, camer
 7. Rotate any key that has ever been pasted into a chat, a ticket or an email.
 8. Test the webhook: Paystack dashboard, send a test event, confirm a 200.
 9. Make sure only you hold admin accounts; admin role can only be set from the SQL editor.
+
+## Review 4 (3 December 2026): breach, back doors, overload, interception
+Scope: the new code since review 3 (homepage section switch, HR showcase, email-code sign-in) plus a fresh sweep of every server action and API route.
+
+Checked and fine:
+- Every exported server action in `app/admin/actions.js`, `capacity-actions.js`, `exam-actions.js`, `schedule-actions.js` and `notify-actions.js` starts with an admin, staff or student check. The new `setSiteSection` requires the admin, accepts only the three known keys and a true/false value, and reads the saved setting first so one switch cannot overwrite the others.
+- API routes: the Paystack webhook rejects anything without a valid signature and a body over 100 KB; the cron route needs `CRON_SECRET` and compares it in constant time; payment, proof and certificate routes are signed-in or rate limited.
+- Sign-in codes: Supabase creates and checks the code; the site rate-limits by address and by IP, on sending and on checking; error messages are the same whether or not an address exists (no account enumeration).
+- No secrets in the code; `.env.example` is blank; `.gitignore` covers `.env*`.
+- Data in transit: HTTPS only (HSTS with preload, 2 years), `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, camera and microphone limited to the site itself.
+- The only `dangerouslySetInnerHTML` use with page content (Tips CSS demos) renders text written in the code, never visitor input.
+
+Fixed:
+- `currentNotifyMode` was callable by anyone and returned an internal setting. It now answers admins only.
+
+Still to do on the host (cannot be done in code):
+1. Turn on `CSP_ENFORCE=1` in Vercel after clicking through sign-in, payment and an exam once with no console warnings. Until then the policy only reports.
+2. Commit a `package-lock.json` (run `npm install` once on your computer and commit the new file) so every deploy installs the exact same, checked packages. Then run `npm audit` and update anything it flags.
+3. Rate limits are the main defence against overload. Also keep Vercel's Firewall / Attack Challenge Mode ready for a flood, and Supabase backups on.
+4. Rotate any key that was ever pasted into chat, a commit or a screenshot (the Brevo key was).

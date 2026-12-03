@@ -55,5 +55,6 @@ export async function discardPendingNotification(id) {
 }
 
 export async function currentNotifyMode() {
+  if (!(await adminOnly())) return 'auto'; // admins only: do not let strangers read internal settings
   return notifyMode(createAdminClient());
 }
