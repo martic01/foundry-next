@@ -297,3 +297,20 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
   .tip-art, .tip-chip, .tip-cta-btn, .tip-lift h3, .tip-stage { transition: none; }
   .tip-art:hover, .tip-chip:hover, .tip-cta-btn:hover, .tip-lift:hover .tip-stage { transform: none; filter: none; }
 }
+
+/* Contact buttons in the 3D tours: a gentle gold pulse, and a hand that pokes up at them. */
+@keyframes contact-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 195, 106, 0.6), 0 8px 20px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 0 9px rgba(232, 195, 106, 0), 0 8px 20px rgba(0, 0, 0, 0.35); }
+}
+@keyframes contact-tap {
+  0%, 100% { transform: translateY(6px); }
+  40% { transform: translateY(-6px); }
+  55% { transform: translateY(-9px) scale(0.92); }
+  70% { transform: translateY(-6px); }
+}
+.contact-pulse { animation: contact-pulse 2s ease-in-out infinite; }
+.contact-hand { animation: contact-tap 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-pulse, .contact-hand { animation: none !important; }
+}

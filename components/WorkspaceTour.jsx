@@ -1,7 +1,8 @@
 'use client';
 
-import { MapPin, Mail, MessageCircle, Building2, Users, Mailbox } from 'lucide-react';
+import { MapPin, Building2, Users, Mailbox } from 'lucide-react';
 import SceneTour from './SceneTour';
+import ContactButtons from './ContactButtons';
 
 const smooth = (t) => t * t * (3 - 2 * t);
 const cl = (v) => Math.min(1, Math.max(0, v));
@@ -29,14 +30,8 @@ export default function WorkspaceTour({ contacts, links, children }) {
     {
       id: 'virtual', from: 0.8, to: 1.3, side: 'right', icon: Mailbox, title: 'Virtual office',
       text: 'Your own furnished private office: a desk, a comfortable chair and a door you can close, plus a real Lagos business address and mail handling for your company.',
-      extra: (
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <a href={`mailto:${contacts.email}?subject=${encodeURIComponent('Workspace enquiry')}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail className="h-3.5 w-3.5" /> {contacts.email}</a>
-          <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white"><MessageCircle className="h-3.5 w-3.5" /> {contacts.whatsapp}</a>
-        </p>
-      )
     }
-  ];
+  ].map((st) => ({ ...st, noCta: true, extra: <ContactButtons email={contacts.email} whatsapp={contacts.whatsapp} whatsappUrl={links.ask?.[st.id] || links.whatsapp} subject={`${st.title} enquiry`} /> }));
   const intro = {
     eyebrow: 'Workspace', to: 0.14,
     title: 'A conducive place to work, meet and run your business',

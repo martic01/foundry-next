@@ -1,7 +1,8 @@
-import { UserSearch, GraduationCap, ScrollText, Banknote, ClipboardCheck, Network, Mail, MessageCircle } from 'lucide-react';
+import { UserSearch, GraduationCap, ScrollText, Banknote, ClipboardCheck, Network } from 'lucide-react';
 import { whatsappLink } from '../lib/site-contacts';
 import { COURSES } from '../lib/courses';
 import HrTour from './HrTour';
+import ContactButtons from './ContactButtons';
 
 const TOPICS = [
   { icon: UserSearch, title: 'Recruitment & staffing', text: 'Writing the job, sourcing candidates, shortlisting and following every applicant through to an offer.' },
@@ -41,10 +42,7 @@ function StaticHr({ contacts, whatsappUrl }) {
             </div>
           ))}
         </div>
-        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-inkdim">
-          <a href={`mailto:${contacts.email}?subject=${encodeURIComponent('HR services')}`} className="inline-flex items-center gap-1.5 hover:text-ink"><Mail className="h-3.5 w-3.5" /> {contacts.email}</a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink"><MessageCircle className="h-3.5 w-3.5" /> {contacts.whatsapp}</a>
-        </p>
+        <div className="mt-8 max-w-sm"><ContactButtons email={contacts.email} whatsapp={contacts.whatsapp} whatsappUrl={whatsappUrl} subject="HR services" /></div>
       </div>
     </section>
   );

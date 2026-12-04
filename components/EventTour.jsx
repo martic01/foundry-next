@@ -1,7 +1,8 @@
 'use client';
 
-import { MapPin, Mail, MessageCircle, Cake, Heart, PartyPopper, CalendarCheck } from 'lucide-react';
+import { MapPin, Cake, Heart, PartyPopper, CalendarCheck } from 'lucide-react';
 import SceneTour from './SceneTour';
+import ContactButtons from './ContactButtons';
 
 const cl = (v) => Math.min(1, Math.max(0, v));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -27,14 +28,8 @@ export default function EventTour({ contacts, links, children }) {
     {
       id: 'book', from: 0.88, to: 1.3, side: 'right', icon: CalendarCheck, title: 'Book your date',
       text: 'Tell us the date, the number of guests and the kind of celebration, and we will confirm availability and rates.',
-      extra: (
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <a href={`mailto:${contacts.email}?subject=${encodeURIComponent('Event center enquiry')}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail className="h-3.5 w-3.5" /> {contacts.email}</a>
-          <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white"><MessageCircle className="h-3.5 w-3.5" /> {contacts.whatsapp}</a>
-        </p>
-      )
     }
-  ];
+  ].map((st) => ({ ...st, noCta: true, extra: <ContactButtons email={contacts.email} whatsapp={contacts.whatsapp} whatsappUrl={links.ask?.[st.id] || links.whatsapp} subject={`${st.title} enquiry`} /> }));
   const intro = {
     eyebrow: 'Event center', to: 0.14,
     title: 'A beautiful open-air space for your small celebrations',
